@@ -25,6 +25,18 @@ Unlike deterministic reaction-rate ODEs, both algorithms simulate individual dis
 * **Windows edition:** `GillespieSim.exe` (main GUI) and `ReactionBuilder.exe` (reaction builder), no Python needed — in `gillespie-windows-v1.0.0.zip`.
 * **Source edition:** Python CLI/GUI, browser source, documentation and build scripts — in the [repository](https://github.com/ccperry2010-sys/gillespie-simulator) or `gillespie-source-v1.0.0.zip`.
 
+## Built-in example: lac operon
+
+In addition to the simple decay chain, birth–death and dimerization examples, the app ships a **lac operon** network (`lac_operon.txt`, 78 reactions, 68 species). It combines LacI repressor / allolactose induction of the operator `Op`, translation of `LacZ`, `LacY`, `LacA`, lactose uptake and metabolism, and a **55-step consecutive transcription elongation chain**:
+
+```
+DNA + Op -> T1 + Op
+T1 -> T2 -> T3 -> ... -> T55 -> T56      (55 consecutive steps)
+T56 -> DNA + mRNA
+```
+
+Try it with `t_max = 100`, output step `0.25`, and 5–20 cycles to see operator repression followed by lactose induction.
+
 ## One-line summary of the mathematics
 
 For a well-mixed system with molecular counts `X = (X1, ..., XN)` and `M` reaction channels, each channel has a propensity `a_μ(X)` (probability per unit time that reaction `μ` occurs). The total propensity `a_0 = Σ a_μ` determines the waiting time to the next reaction,

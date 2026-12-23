@@ -5,7 +5,8 @@
 1. Download `gillespie-web-v1.0.0.zip` from the [latest release](https://github.com/ccperry2010-sys/gillespie-simulator/releases/latest) and unzip it.
 2. Open `index.html` in Chrome, Edge, Firefox or Safari. No Python, web server or internet connection is needed.
 3. Choose one of two setup tabs:
-   * **Input file** — paste the content of an input file, load one of the built-in examples (*Decay chain*, *Birth–death*, *Second-order dimerization*), or open a `.txt` file from disk.
+   * **Input file** — paste the content of an input file, load one of the built-in examples (*Decay chain*, *Birth–death*, *Second-order dimerization*, **Lac operon**), or open a `.txt` file from disk.
+     The lac operon example (also saved as `lac_operon.txt` in the repository root for the Python/Windows editions) has 78 reactions and 68 species: LacI repressor and allolactose induction controlling the operator `Op`, a **55-step consecutive transcription elongation chain** `T1 -> T2 -> ... -> T56` releasing `DNA + mRNA`, translation of `LacZ`/`LacY`/`LacA`, and lactose uptake/metabolism. Good starting settings: `t_max = 100`, `step = 0.25`, 5–20 cycles.
    * **Reaction builder** — edit the species table, type reaction lines such as `A -> B` or `2*A + B -> C`, enter one rate constant per reaction, set `t_max` and output step, and preview the generated input file.
 4. Pick the algorithm (**Gillespie direct** or **Next reaction / Gibson–Bruck**), number of **Cycles**, **Seed** and optional **Output step**, then click **Run**.
 5. Inspect the **Plot** (mean ± σ with error bars by default; switch to *All cycles* or *Single cycle* as needed), **Data** (statistics + table), and **Log** tabs.
